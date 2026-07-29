@@ -1,1 +1,131 @@
 
+Core AI Features
+
+* Spring AI ChatModel implementation
+* Spring AI StreamingChatModel
+* ChatClient compatibility
+* Multi-turn conversation support
+* System prompts
+* User/assistant message history
+* Prompt templates
+* Streaming token responses
+* Response metadata
+* Configurable model selection (if supported by the CLI)
+* Request timeout handling
+
+⸻
+
+GitHub Copilot Integration
+
+* Execute prompts through GitHub Copilot CLI
+* Pass prompts through stdin (avoids command-line length limits)
+* Fine-grained PAT authentication
+* GH_TOKEN environment variable support
+* GitHub CLI authentication (gh auth)
+* Automatic authentication validation
+* Automatic CLI version detection
+* Automatic Copilot availability check
+* CLI process lifecycle management
+
+⸻
+
+Spring AI Compatibility
+
+* ChatClient
+* Advisors
+* Memory
+* Prompt templates
+* RAG integration
+* Tool/function calling adapter
+* Streaming responses
+* Reactive (Flux) support
+* Synchronous API support
+
+⸻
+
+Enterprise Features
+
+* Retry with exponential backoff
+* Circuit breaker
+* Request timeout
+* Process restart on failure
+* Automatic recovery from crashed CLI processes
+* Thread-safe execution
+* Concurrent request handling
+* Configurable worker pool
+* Graceful shutdown
+
+⸻
+
+Conversation Management
+
+* Session-based conversation history
+* Configurable history length
+* Memory eviction
+* Multiple concurrent conversations
+* Conversation IDs
+* Stateless mode
+* Persistent conversation store (optional)
+
+⸻
+
+Prompt Processing
+
+* Spring AI message → Copilot prompt conversion
+* Markdown formatting
+* Role conversion (System/User/Assistant)
+* Prompt compression (optional)
+* Prompt logging (optional)
+* Large prompt chunking if required
+
+⸻
+
+Streaming
+
+* Reactive Flux<String>
+* Server-Sent Events (SSE)
+* WebSocket streaming
+* Incremental token delivery
+* Stream cancellation
+* Backpressure support
+
+⸻
+
+Tool Calling (AI Function Calling)
+
+Although GitHub Copilot CLI doesn’t natively expose function calling like some LLM APIs, the wrapper can emulate it by:
+
+* Registering Java tools
+* Advertising available tools in the prompt
+* Detecting structured tool requests (e.g., JSON)
+* Executing Java methods
+* Feeding results back into the conversation
+* Returning the final answer
+
+This makes it compatible with Spring AI’s tool-calling model.
+
+⸻
+
+Observability
+
+* Micrometer metrics
+* Spring Boot Actuator integration
+* Health indicator
+* Request counters
+* Response time metrics
+* Error counters
+* Timeout counters
+* Active request count
+* Process restart count
+* Authentication status
+
+⸻
+
+Security
+
+* PAT support
+* Environment variable support
+* Secret masking in logs
+* Prompt redaction (optional)
+* Secure process execution
+* Configurable allow/deny command lists
