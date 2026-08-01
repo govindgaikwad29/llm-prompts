@@ -1,0 +1,28 @@
+Repository Intelligence MCP
+
+├── Repository Discovery
+├── Knowledge Graph
+├── Dependency Graph
+├── Call Graph
+├── Data Flow Graph
+├── Control Flow Graph
+├── Component Graph
+├── User Flow Graph
+├── API Graph
+├── Database Graph
+├── Event Graph
+├── Architecture Graph
+├── Security Graph
+├── Performance Graph
+├── Test Graph
+├── Documentation Graph
+├── Business Domain Graph
+├── Repository Memory
+├── Semantic Search
+├── Impact Analysis
+├── Codebase Q&A
+├── Refactoring Engine
+├── Modernization Advisor
+├── Repository Health
+├── Repository Comparison
+└── Release Risk Analysis
