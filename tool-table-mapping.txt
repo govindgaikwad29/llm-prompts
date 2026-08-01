@@ -1,0 +1,287 @@
+Below is the MCP Tool → PostgreSQL Table Mapping for your Repository Intelligence MCP Server.
+
+The rule:
+
+Write tools → populate/update intelligence tables
+Query tools → read from intelligence tables
+Workflow tools → store agent execution state
+1. Repository Lifecycle Tools
+MCP Tool	Stores / Updates Tables
+repository.register	repositories
+repository.sync	repository_versions, repository_files
+repository.get_status	Read: repositories, repository_versions, analysis_jobs
+2. Full Analysis Tools
+repository.full_scan
+
+This is the orchestrator tool.
+
+It triggers:
+
+Internal Analyzer	Tables Updated
+Code Analyzer	code_entities, symbols, parameters, annotations, source_locations, imports
+Dependency Analyzer	dependencies, dependency_usage
+Graph Builder	graph_nodes, graph_edges
+API Analyzer	api_endpoints, api_parameters, api_consumers, api_contracts
+Database Analyzer	databases, database_tables, database_columns, database_queries, entity_database_mapping
+Event Analyzer	events, event_publishers, event_consumers
+Architecture Analyzer	components, component_members, architecture_rules, architecture_violations
+Security Analyzer	security_entities, security_rules, security_findings
+Test Analyzer	tests, test_coverage
+Documentation Generator	documents, diagrams, generated_artifacts
+AI Context Generator	embeddings, repository_memory
+
+Also:
+
+analysis_jobs
+analysis_results
+3. Code Intelligence Tools
+MCP Tool	Tables
+repository.analyze_code	code_entities
+	symbols
+	parameters
+	annotations
+	imports
+	source_locations
+4. Dependency Intelligence Tools
+MCP Tool	Tables
+repository.analyze_dependencies	dependencies
+	dependency_usage
+repository.get_dependencies	Read: dependencies, dependency_usage
+
+Example:
+
+PaymentService
+      |
+      uses
+      |
+Spring Kafka
+
+Stored:
+
+dependency_usage
+5. Knowledge Graph Tools
+MCP Tool	Tables
+repository.build_graph	graph_nodes
+	graph_edges
+repository.get_graph	Read: graph_nodes, graph_edges
+
+Stores:
+
+Call Graph
+Dependency Graph
+Component Graph
+Knowledge Graph
+Data Flow Graph
+Control Flow Graph
+6. API Intelligence Tools
+MCP Tool	Tables
+repository.analyze_api	api_endpoints
+	api_parameters
+	api_consumers
+	api_contracts
+repository.get_api_graph	Read API tables
+
+Example:
+
+Angular Component
+        |
+        calls
+        |
+GET /customer
+7. Database Intelligence Tools
+MCP Tool	Tables
+repository.analyze_database	databases
+	database_tables
+	database_columns
+	database_queries
+	entity_database_mapping
+
+Example:
+
+CustomerRepository.java
+
+writes
+
+CUSTOMER table
+8. Event Intelligence Tools
+MCP Tool	Tables
+repository.analyze_events	events
+	event_publishers
+	event_consumers
+
+Example:
+
+OrderService
+
+publishes
+
+OrderCreatedEvent
+
+consumed by
+
+NotificationService
+9. Architecture Intelligence Tools
+MCP Tool	Tables
+repository.analyze_architecture	components
+	component_members
+	architecture_rules
+	architecture_violations
+
+Stores:
+
+C4 model
+Layer architecture
+Service topology
+10. User Flow Intelligence Tools
+MCP Tool	Tables
+repository.analyze_user_flow	user_flows
+	user_flow_steps
+
+Example:
+
+Login Page
+   |
+Auth API
+   |
+JWT Service
+   |
+User DB
+11. Security Intelligence Tools
+MCP Tool	Tables
+repository.analyze_security	security_entities
+	security_rules
+	security_findings
+12. Performance Intelligence Tools
+MCP Tool	Tables
+repository.analyze_performance	performance_findings
+
+Stores:
+
+N+1 queries
+Slow methods
+Memory issues
+Blocking calls
+13. Testing Intelligence Tools
+MCP Tool	Tables
+repository.analyze_tests	tests
+	test_coverage
+14. Documentation Tools
+MCP Tool	Tables
+repository.generate_documentation	documents
+	diagrams
+	generated_artifacts
+15. AI Knowledge Tools
+repository.create_embeddings
+
+Stores:
+
+Table
+embeddings
+
+Content:
+
+Code chunks
+Documentation
+Architecture
+Business rules
+repository.store_memory
+
+Stores:
+
+Table
+repository_memory
+
+Examples:
+
+Payment uses Kafka
+Customer ID generated from Oracle sequence
+repository.store_decision
+
+Stores:
+
+Table
+architecture_decisions
+
+Example:
+
+Use event-driven architecture for order processing
+16. AI Query Tools (Read Only)
+MCP Tool	Reads Tables
+repository.semantic_search	embeddings
+repository.search_code	code_entities, symbols, repository_files
+repository.ask	embeddings, graph_nodes, graph_edges, repository_memory
+repository.get_context	All repository intelligence tables
+repository.get_architecture	components, architecture_rules
+repository.get_dependencies	dependencies
+repository.get_api_context	API tables
+17. Impact Analysis Tools
+MCP Tool	Tables
+repository.analyze_impact	Creates change_requests, impact_results
+repository.find_impacted_tests	Reads test_coverage, tests
+repository.find_breaking_changes	Reads API, DB, graph tables
+18. Refactoring Tools
+MCP Tool	Tables
+repository.suggest_refactoring	refactoring_suggestions
+repository.validate_change	architecture_violations, security_findings, test_coverage
+19. AI Workflow Tools
+MCP Tool	Tables
+workflow.create_task	agent_tasks
+workflow.update_status	agent_tasks
+workflow.request_approval	approval_requests
+workflow.store_result	analysis_results
+20. Agent Memory Tools
+MCP Tool	Tables
+agent.create_session	ai_sessions
+agent.store_message	ai_messages
+agent.get_history	ai_sessions, ai_messages
+Final Summary
+                    MCP TOOLS
+
+                         |
+                         |
+
+        +--------------------------------+
+        | Repository Intelligence DB      |
+        +--------------------------------+
+
+Repository
+    -> repositories
+    -> repository_files
+
+Code
+    -> code_entities
+    -> symbols
+
+Graphs
+    -> graph_nodes
+    -> graph_edges
+
+Dependencies
+    -> dependencies
+
+APIs
+    -> api_endpoints
+
+Database
+    -> database_tables
+
+Events
+    -> events
+
+Architecture
+    -> components
+
+AI Memory
+    -> repository_memory
+    -> embeddings
+
+Impact
+    -> change_requests
+    -> impact_results
+
+Agent Runtime
+    -> ai_sessions
+    -> ai_messages
+    -> agent_tasks
+
+This mapping gives you a clean MCP contract design where every tool has a clear responsibility and database ownership.
