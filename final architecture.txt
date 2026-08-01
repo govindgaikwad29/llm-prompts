@@ -1,0 +1,457 @@
+Final Repository Intelligence MCP Tool Capabilities → PostgreSQL Tables Mapping
+1. Repository Management
+repository.register
+
+Purpose: Register repository
+
+Tables:
+
+repositories
+repository.sync
+
+Purpose: Clone/update repository and capture versions
+
+Tables:
+
+repository_versions
+repository_files
+repository.get_status
+
+Purpose: Repository scan status
+
+Reads:
+
+repositories
+repository_versions
+analysis_jobs
+2. Repository Analysis
+repository.full_scan
+
+Purpose: Complete repository intelligence extraction
+
+Creates/updates:
+
+Repository
+repositories
+repository_versions
+repository_files
+Code Intelligence
+code_entities
+source_locations
+symbols
+parameters
+annotations
+imports
+Dependency Intelligence
+dependencies
+dependency_usage
+Graph Intelligence
+graph_nodes
+graph_edges
+API Intelligence
+api_endpoints
+api_parameters
+api_consumers
+api_contracts
+Database Intelligence
+databases
+database_tables
+database_columns
+database_queries
+entity_database_mapping
+Event Intelligence
+events
+event_publishers
+event_consumers
+Architecture Intelligence
+components
+component_members
+architecture_rules
+architecture_violations
+Security Intelligence
+security_entities
+security_rules
+security_findings
+Performance Intelligence
+performance_findings
+Testing Intelligence
+tests
+test_coverage
+Documentation Intelligence
+documents
+diagrams
+generated_artifacts
+AI Knowledge
+embeddings
+repository_memory
+architecture_decisions
+Scan Tracking
+analysis_jobs
+analysis_results
+3. Code Intelligence Tools
+repository.analyze_code
+
+Tables:
+
+code_entities
+source_locations
+symbols
+parameters
+annotations
+imports
+repository.search_code
+
+Reads:
+
+repository_files
+code_entities
+symbols
+4. Graph Intelligence Tools
+repository.build_graph
+
+Tables:
+
+graph_nodes
+graph_edges
+
+Supports:
+
+Knowledge Graph
+Dependency Graph
+Call Graph
+Control Flow Graph
+Data Flow Graph
+Component Graph
+Architecture Graph
+repository.query_graph
+
+Reads:
+
+graph_nodes
+graph_edges
+5. Dependency Intelligence
+repository.analyze_dependencies
+
+Tables:
+
+dependencies
+dependency_usage
+repository.get_dependencies
+
+Reads:
+
+dependencies
+dependency_usage
+6. API Intelligence
+repository.analyze_api
+
+Tables:
+
+api_endpoints
+api_parameters
+api_consumers
+api_contracts
+repository.get_api_context
+
+Reads:
+
+api_endpoints
+api_contracts
+api_consumers
+7. Database Intelligence
+repository.analyze_database
+
+Tables:
+
+databases
+database_tables
+database_columns
+database_queries
+entity_database_mapping
+repository.get_data_model
+
+Reads:
+
+database_tables
+database_columns
+entity_database_mapping
+8. Event Intelligence
+repository.analyze_events
+
+Tables:
+
+events
+event_publishers
+event_consumers
+repository.get_event_flow
+
+Reads:
+
+events
+event_publishers
+event_consumers
+9. Architecture Intelligence
+repository.analyze_architecture
+
+Tables:
+
+components
+component_members
+architecture_rules
+architecture_violations
+repository.get_architecture
+
+Reads:
+
+components
+component_members
+architecture_rules
+10. User Flow Intelligence
+repository.analyze_user_flow
+
+Tables:
+
+user_flows
+user_flow_steps
+repository.get_user_flow
+
+Reads:
+
+user_flows
+user_flow_steps
+11. Security Intelligence
+repository.analyze_security
+
+Tables:
+
+security_entities
+security_rules
+security_findings
+repository.security_report
+
+Reads:
+
+security_findings
+12. Performance Intelligence
+repository.analyze_performance
+
+Tables:
+
+performance_findings
+repository.performance_report
+
+Reads:
+
+performance_findings
+13. Test Intelligence
+repository.analyze_tests
+
+Tables:
+
+tests
+test_coverage
+repository.find_related_tests
+
+Reads:
+
+tests
+test_coverage
+14. Documentation Intelligence
+repository.generate_documentation
+
+Tables:
+
+documents
+diagrams
+generated_artifacts
+repository.get_documentation
+
+Reads:
+
+documents
+diagrams
+15. AI Knowledge / RAG Tools
+repository.create_embeddings
+
+Tables:
+
+embeddings
+repository.semantic_search
+
+Reads:
+
+embeddings
+repository.ask
+
+Reads:
+
+embeddings
+graph_nodes
+graph_edges
+repository_memory
+16. Repository Memory
+repository.store_memory
+
+Tables:
+
+repository_memory
+repository.store_decision
+
+Tables:
+
+architecture_decisions
+repository.get_memory
+
+Reads:
+
+repository_memory
+architecture_decisions
+17. Impact Analysis
+repository.analyze_impact
+
+Tables:
+
+Creates:
+
+change_requests
+impact_results
+
+Reads:
+
+graph_edges
+code_entities
+api_endpoints
+database_tables
+repository.find_breaking_changes
+
+Reads:
+
+api_contracts
+database_tables
+graph_edges
+18. Code Improvement
+repository.suggest_refactoring
+
+Tables:
+
+refactoring_suggestions
+repository.validate_change
+
+Reads:
+
+architecture_rules
+security_findings
+test_coverage
+19. AI Agent Workflow Tools
+workflow.create_task
+
+Tables:
+
+agent_tasks
+workflow.update_status
+
+Tables:
+
+agent_tasks
+workflow.store_result
+
+Tables:
+
+analysis_results
+workflow.request_approval
+
+Tables:
+
+approval_requests (recommended additional table)
+20. AI Agent Memory Tools
+agent.create_session
+
+Tables:
+
+ai_sessions
+agent.store_message
+
+Tables:
+
+ai_messages
+agent.get_history
+
+Reads:
+
+ai_sessions
+ai_messages
+Complete MCP Capability Count
+Category	Tools
+Repository	3
+Analysis	1
+Code	2
+Graph	2
+Dependency	2
+API	2
+Database	2
+Events	2
+Architecture	2
+User Flow	2
+Security	2
+Performance	2
+Testing	2
+Documentation	2
+AI Knowledge	3
+Memory	3
+Impact Analysis	2
+Refactoring	2
+Workflow	4
+Agent Memory	3
+
+Total MCP capabilities: ~45 tools
+
+Final Database Domains
+repository
+ ├── repositories
+ ├── repository_files
+ ├── repository_versions
+
+code
+ ├── code_entities
+ ├── symbols
+ ├── imports
+ └── annotations
+
+graph
+ ├── graph_nodes
+ └── graph_edges
+
+architecture
+ ├── components
+ ├── architecture_rules
+ └── architecture_violations
+
+api
+ ├── api_endpoints
+ └── api_contracts
+
+database
+ ├── databases
+ ├── database_tables
+ └── database_columns
+
+events
+ └── events
+
+security
+ └── security_findings
+
+testing
+ └── test_coverage
+
+ai
+ ├── embeddings
+ ├── repository_memory
+ └── architecture_decisions
+
+workflow
+ ├── agent_tasks
+ ├── ai_sessions
+ └── ai_messages
+
+This is the final capability model for a production-grade Repository Intelligence MCP Server supporting Java, .NET, Angular, Python, and enterprise AI-SDLC workflows.
