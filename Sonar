@@ -1,0 +1,161 @@
+{
+  "repository": {
+    "id": "repo-123",
+    "name": "payment-service",
+    "url": "https://github.com/company/payment-service",
+    "defaultBranch": "main",
+    "lastUpdated": "2026-08-20T17:30:00Z"
+  },
+
+  "mainBranch": {
+    "branch": "main",
+
+    "sonarqube": {
+      "projectKey": "payment-service",
+      "analysisDate": "2026-08-20T16:45:00Z",
+      "qualityGate": {
+        "status": "OK"
+      },
+      "metrics": {
+        "bugs": 4,
+        "vulnerabilities": 2,
+        "securityHotspots": 5,
+        "codeSmells": 87,
+        "coverage": 84.6,
+        "duplicatedLinesDensity": 3.2,
+        "lines": 152340,
+        "ncloc": 103221
+      },
+      "issues": {
+        "blocker": 0,
+        "critical": 1,
+        "major": 25,
+        "minor": 55,
+        "info": 10,
+        "total": 91
+      }
+    },
+
+    "veracode": {
+      "applicationId": "123456",
+      "applicationName": "Payment Service",
+      "lastScanDate": "2026-08-20T15:30:00Z",
+      "policy": {
+        "status": "PASSED",
+        "name": "Corporate Security Policy"
+      },
+      "findings": {
+        "veryHigh": 0,
+        "high": 2,
+        "medium": 8,
+        "low": 15,
+        "informational": 3,
+        "total": 28
+      }
+    },
+
+    "blackduck": {
+      "projectId": "bd-project-123",
+      "projectName": "payment-service",
+      "version": "main",
+      "lastScanDate": "2026-08-20T14:20:00Z",
+
+      "components": {
+        "total": 342,
+        "outdated": 18
+      },
+
+      "vulnerabilities": {
+        "critical": 0,
+        "high": 3,
+        "medium": 12,
+        "low": 25,
+        "total": 40
+      },
+
+      "policyViolations": {
+        "critical": 0,
+        "high": 1,
+        "medium": 2,
+        "low": 0,
+        "total": 3
+      },
+
+      "licenses": {
+        "total": 342,
+        "policyViolations": 2
+      }
+    }
+  },
+
+  "pullRequests": [
+    {
+      "id": "pr-125",
+      "number": 125,
+      "title": "Add payment retry mechanism",
+      "sourceBranch": "feature/payment-retry",
+      "targetBranch": "main",
+      "author": "developer1",
+      "url": "https://github.com/company/payment-service/pull/125",
+      "createdAt": "2026-08-19T10:20:00Z",
+      "updatedAt": "2026-08-20T16:00:00Z",
+
+      "mergeStatus": "BLOCKED",
+
+      "sonarqube": {
+        "status": "ERROR",
+        "qualityGate": "FAILED",
+        "newIssues": {
+          "bugs": 2,
+          "vulnerabilities": 1,
+          "securityHotspots": 1,
+          "codeSmells": 6
+        },
+        "newCoverage": 72.4,
+        "newDuplicatedLinesDensity": 5.1
+      },
+
+      "veracode": {
+        "status": "FAILED",
+        "findings": {
+          "veryHigh": 1,
+          "high": 2,
+          "medium": 3,
+          "low": 0,
+          "informational": 0
+        },
+        "policyStatus": "FAILED"
+      },
+
+      "blackduck": {
+        "status": "FAILED",
+        "newComponents": 7,
+        "newVulnerabilities": {
+          "critical": 0,
+          "high": 2,
+          "medium": 1,
+          "low": 0
+        },
+        "policyViolations": 2
+      },
+
+      "checks": {
+        "sonarqube": "FAILED",
+        "veracode": "FAILED",
+        "blackduck": "FAILED"
+      }
+    }
+  ],
+
+  "summary": {
+    "mainBranchStatus": "WARNING",
+
+    "openPullRequests": 3,
+
+    "blockedPullRequests": 1,
+
+    "securityStatus": "WARNING",
+
+    "mergeStatus": "WARNING"
+  }
+}
